@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Scripts Profissional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-light: #f5f7fa;
+            --text-light: #2c3e50;
+            --container-bg-light: #ffffff;
+            --card-bg-light: #f0f4f7;
+            --border-light: #e0e6ed;
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --shadow-light: rgba(44, 62, 80, 0.1);
+
+            --bg-dark: #2c3e50;
+            --text-dark: #ecf0f1;
+            --container-bg-dark: #34495e;
+            --card-bg-dark: #415a71;
+            --border-dark: #556a7f;
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+
+            --transition-speed: 0.4s;
+        }
+
+        /* Base */
+        * {
+            box-sizing: border-box;
+            transition: background-color var(--transition-speed), color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: var(--container-bg-light);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .header-controls {
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: var(--text-light);
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .toggle-btn:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            gap: 10px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary-color);
+            background-color: var(--card-bg-light);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            user-select: none;
+            min-width: 150px;
+        }
+
+        .tab.active {
+            background-color: var(--primary-color);
+            color: var(--container-bg-light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Form */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--card-bg-light);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background-color: var(--container-bg-light);
+            font-size: 14px;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+        
+        button[type="submit"] {
+            margin-top: 25px;
+            padding: 15px;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        /* Result */
+        .resultado {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: var(--card-bg-light);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            word-break: break-word;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+        
+        .dark-mode .container {
+            background-color: var(--container-bg-dark);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+
+        .dark-mode h2 {
+            color: var(--primary-color);
+        }
+
+        .dark-mode .toggle-btn {
+            color: var(--text-dark);
+        }
+        .dark-mode .toggle-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .dark-mode .tab {
+            background-color: #2b4055;
+            color: var(--text-dark);
+        }
+
+        .dark-mode .tab.active {
+            background-color: var(--primary-color);
+            color: var(--container-bg-light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        .dark-mode .card {
+            background-color: var(--card-bg-dark);
+            box-shadow: 0 5px 15px var(--shadow-dark);
+        }
+
+        .dark-mode label {
+            color: var(--text-dark);
+        }
+
+        .dark-mode input, .dark-mode select, .dark-mode textarea {
+            background-color: var(--container-bg-dark);
+            border: 1px solid var(--border-dark);
+            color: var(--text-dark);
+        }
+
+        .dark-mode .resultado {
+            background-color: var(--card-bg-dark);
+            border-left-color: var(--primary-color);
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Gerador de Scripts Profissional</h2>
+        <div class="header-controls">
+            <button class="toggle-btn" id="toggle-dark-mode" aria-label="Alternar Modo Escuro">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" data-tab-id="0">Relato Técnico</div>
+        <div class="tab" data-tab-id="1">Ordem de Serviço</div>
+        <div class="tab" data-tab-id="2">Envio para Grupo</div>
+    </div>
+
+    <div class="tab-content active" id="tab-0">
+        <div class="card">
+            <form id="relatoForm">
+                <label for="cliente">Nome do assinante:</label>
+                <input type="text" id="cliente" name="cliente" placeholder="Ex: João da Silva">
+
+                <label for="solicitante">Nome do solicitante:</label>
+                <input type="text" id="solicitante" name="solicitante" placeholder="Ex: Maria Souza">
+
+                <label for="relato">Relato:</label>
+                <textarea id="relato" name="relato" placeholder="Descreva o problema em detalhes..."></textarea>
+                
+                <label for="energia">Energia no local:</label>
+                <select id="energia" name="energia">
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+
+                <label for="recorrente">Problema recorrente:</label>
+                <select id="recorrente" name="recorrente">
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+
+                <label for="remoto">Acesso remoto:</label>
+                <select id="remoto" name="remoto">
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+
+                <label for="pontoAcesso">Clientes do ponto de acesso:</label>
+                <select id="pontoAcesso" name="pontoAcesso">
+                    <option value="Up">Up</option>
+                    <option value="Down">Down</option>
+                </select>
+
+                <label for="roteador">Roteador resetado:</label>
+                <select id="roteador" name="roteador">
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+
+                <label for="onu">ONU:</label>
+                <select id="onu" name="onu">
+                    <option value="Up">Up</option>
+                    <option value="Down">Down</option>
+                </select>
+
+                <label for="sinal">Sinal da ONU:</label>
+                <input type="text" id="sinal" name="sinal" placeholder="Ex: -25.5 dBm">
+
+                <label for="observacoes">Outros procedimentos/observações:</label>
+                <textarea id="observacoes" name="observacoes" placeholder="Adicione observações importantes"></textarea>
+
+                <label for="retorno">Melhor horário para retorno telefônico:</label>
+                <input type="text" id="retorno" name="retorno" placeholder="Ex: Tarde, após 14h">
+
+                <label for="visita">Melhor horário para visita:</label>
+                <input type="text" id="visita" name="visita" placeholder="Ex: Manhã, das 9h às 11h">
+
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" name="telefone" placeholder="Ex: (99) 99999-9999">
+
+                <label for="protocoloChat">Protocolo chat:</label>
+                <input type="text" id="protocoloChat" name="protocoloChat" placeholder="Ex: 123456789">
+
+                <label for="protocoloSistema">Protocolo sistema:</label>
+                <input type="text" id="protocoloSistema" name="protocoloSistema" placeholder="Ex: 987654321">
+
+                <label for="atendente">Atendente:</label>
+                <input type="text" id="atendente" name="atendente" placeholder="Seu nome">
+
+                <button type="submit">Gerar Script</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-1">
+        <div class="card">
+            <form id="osForm">
+                <label for="osProtocolo">Protocolo atendimento:</label>
+                <input type="text" id="osProtocolo" name="osProtocolo" placeholder="Ex: 123456789">
+
+                <label for="osTelefone">Telefone usado pelo cliente:</label>
+                <input type="text" id="osTelefone" name="osTelefone" placeholder="Ex: (99) 99999-9999">
+
+                <label for="osMotivo">Motivo:</label>
+                <textarea id="osMotivo" name="osMotivo" placeholder="Descreva o motivo da Ordem de Serviço..."></textarea>
+                
+                <label for="osRestricao">Possui restrição de horário?</label>
+                <select id="osRestricao" name="osRestricao">
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+
+                <button type="submit">Gerar Script</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-2">
+        <div class="card">
+            <form id="grupoForm">
+                <label for="grupoData">Data da execução do serviço e período:</label>
+                <input type="text" id="grupoData" name="grupoData" placeholder="Ex: 01/09/2025, Tarde">
+
+                <label for="grupoProtIntegrator">Protocolo atendimento integrator:</label>
+                <input type="text" id="grupoProtIntegrator" name="grupoProtIntegrator" placeholder="Ex: 123456">
+
+                <label for="grupoProtIclass">Protocolo O.S Iclass:</label>
+                <input type="text" id="grupoProtIclass" name="grupoProtIclass" placeholder="Ex: OS-98765">
+
+                <label for="grupoNome">Nome do cliente:</label>
+                <input type="text" id="grupoNome" name="grupoNome" placeholder="Ex: João da Silva">
+
+                <label for="grupoPlano">Plano:</label>
+                <input type="text" id="grupoPlano" name="grupoPlano" placeholder="Ex: Fibra 300 Mega">
+
+                <label for="grupoServico">Serviço:</label>
+                <input type="text" id="grupoServico" name="grupoServico" placeholder="Ex: Instalação Fibra">
+
+                <label for="grupoCidade">Cidade:</label>
+                <input type="text" id="grupoCidade" name="grupoCidade" placeholder="Ex: São Paulo">
+
+                <label for="grupoBairro">Bairro:</label>
+                <input type="text" id="grupoBairro" name="grupoBairro" placeholder="Ex: Jardim América">
+
+                <label for="grupoContato">Contato:</label>
+                <input type="text" id="grupoContato" name="grupoContato" placeholder="Ex: (99) 99999-9999">
+
+                <label for="grupoPrevia">Prévia:</label>
+                <textarea id="grupoPrevia" name="grupoPrevia" placeholder="Descreva a prévia para o grupo..."></textarea>
+
+                <button type="submit">Gerar Script</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const resultadoDiv = document.getElementById('resultado');
+        const toggleBtn = document.getElementById('toggle-dark-mode');
+        const toggleBtnIcon = toggleBtn.querySelector('i');
+
+        // Função para atualizar o ícone do modo escuro
+        const updateToggleIcon = () => {
+            const isDarkMode = document.body.classList.contains("dark-mode");
+            if (isDarkMode) {
+                toggleBtnIcon.classList.remove('fa-moon');
+                toggleBtnIcon.classList.add('fa-sun');
+            } else {
+                toggleBtnIcon.classList.remove('fa-sun');
+                toggleBtnIcon.classList.add('fa-moon');
+            }
+        };
+
+        // Event listener para o botão de modo escuro
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle("dark-mode");
+            updateToggleIcon();
+        });
+
+        // Event listener para as abas
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (event) => {
+                const tabId = event.target.dataset.tabId;
+                showTab(tabId);
+            });
+        });
+
+        // Event listeners para os formulários
+        document.getElementById('relatoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            gerarScript('relatoForm', 'SCRIPT DE RELATO TÉCNICO');
+        });
+
+        document.getElementById('osForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            gerarScript('osForm', 'SCRIPT DE ORDEM DE SERVIÇO');
+        });
+
+        document.getElementById('grupoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            gerarScript('grupoForm', 'SCRIPT PARA ENVIAR NO GRUPO');
+        });
+
+        // Funções
+        function showTab(index) {
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            document.querySelector(`.tab[data-tab-id="${index}"]`).classList.add('active');
+            document.getElementById(`tab-${index}`).classList.add('active');
+        }
+
+        function gerarScript(formId, titulo) {
+            const form = document.getElementById(formId);
+            const formData = new FormData(form);
+            let script = `${titulo}\n\n`;
+
+            for (let [key, value] of formData.entries()) {
+                const labelElement = form.querySelector(`label[for="${key}"]`);
+                const labelText = labelElement ? labelElement.textContent.replace(':', '').trim() : key;
+                script += `${labelText}: ${value}\n`;
+            }
+
+            resultadoDiv.innerText = script;
+            
+            navigator.clipboard.writeText(script).then(() => {
+                alert("Script copiado para a área de transferência! ✅");
+            }).catch(err => {
+                console.error('Falha ao copiar o script:', err);
+            });
+
+            form.reset();
+        }
+
+        // Define o estado inicial do ícone ao carregar a página
+        updateToggleIcon();
+    });
+</script>
+</body>
+</html>
